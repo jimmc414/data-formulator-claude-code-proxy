@@ -1,0 +1,54 @@
+# Configuration for Claude Code as Data Formulator Proxy
+# This file provides default configuration values for development.
+# Override any value using environment variables (see .env.example)
+
+# Environment: development, staging, or production
+environment: development
+
+# Debug mode enables verbose logging and detailed error messages
+debug: true
+
+# Session Management
+session_timeout_minutes: 30  # Idle timeout for user sessions
+max_dataset_rows: 100000     # Maximum rows allowed in uploaded datasets
+
+# CLI Pool Configuration
+# Manages persistent Claude Code CLI processes to eliminate cold-start overhead
+cli_pool:
+  pool_size: 4                # Number of persistent CLI processes (2-16)
+  timeout: 30                 # Request timeout in seconds (5-300)
+  model: claude-sonnet-4-20250514  # Claude model identifier
+  max_tokens: 4096            # Maximum tokens per request (256-8192)
+  health_check_interval: 60   # Seconds between health checks
+  max_retries: 2              # Maximum retry attempts (0-5)
+
+# Data Formulator Client Configuration
+# Controls HTTP client for Data Formulator backend API
+data_formulator:
+  base_url: http://localhost:5000  # Data Formulator backend URL
+  timeout: 30                       # Request timeout in seconds (5-120)
+  max_connections: 5                # Persistent HTTP connections (1-20)
+  retry_attempts: 3                 # Retry attempts for failed requests (0-5)
+
+# Fallback Configuration
+# Circuit breaker pattern for automatic fallback to Anthropic API
+fallback:
+  enabled: true               # Enable automatic fallback
+  api_key: null               # Set via FALLBACK__API_KEY environment variable
+  failure_threshold: 5        # Failures before opening circuit (1-20)
+  reset_timeout: 60           # Seconds before half-open state (10-600)
+
+# Logging Configuration
+# Structured logging with JSON output (production) or console (development)
+logging:
+  level: INFO                 # DEBUG, INFO, WARNING, ERROR
+  format: console             # 'json' for production, 'console' for development
+  file: logs/app.log          # Log file path (null for stdout only)
+  max_size_mb: 100            # Max file size before rotation (1-1000)
+
+# Monitoring Configuration
+# Prometheus metrics endpoint for observability
+monitoring:
+  enabled: true               # Enable Prometheus metrics
+  port: 9090                  # Metrics endpoint port (1024-65535)
+  path: /metrics              # Metrics endpoint path
