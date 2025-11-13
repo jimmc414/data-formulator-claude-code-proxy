@@ -1,0 +1,723 @@
+```
+Sonnet:
+
+I'll analyze the uploaded project documents and set up the structured workflow. Let me first read the input files to understand the project.Let me check the file system structure to locate the uploaded files.Now let me read the implementation document:I've read the three available input documents. However, I notice that only 3 of the 5 expected input files are present:
+
+**Available:**
+- ✓ requirements.md
+- ✓ architecture.md  
+- ✓ implementation.md
+
+**Missing:**
+- ✗ objective.md
+- ✗ R&D.md
+
+I'll proceed to create the workflow structure and IMPLEMENTATION_PLAN.md based on the available documents. I'll note the missing files in Phase 0 tasks.
+
+Let me now create the 12 workflow files and the IMPLEMENTATION_PLAN.md:Now I'll create all the workflow files. Let me start:Let me continue creating the workflow files. I'll create them one by one to ensure they're properly formatted:Continuing with the remaining workflow files:Now I'll create the IMPLEMENTATION_PLAN.md based on the available input documents:Perfect! I've created all the workflow files and the IMPLEMENTATION_PLAN.md. Let me provide you with a summary:## ✅ Workflow Setup Complete
+
+I've created all 12 workflow files and the IMPLEMENTATION_PLAN.md based on your project documents. Here are the files ready for download:
+
+### Core Workflow Files
+- [FILE_UPDATE_GUIDE.md](computer:///mnt/user-data/outputs/FILE_UPDATE_GUIDE.md)
+- [QUICKSTART_AFTER_COMPACTION.md](computer:///mnt/user-data/outputs/QUICKSTART_AFTER_COMPACTION.md)
+- [PHASE_COMPLETION_TEMPLATE.md](computer:///mnt/user-data/outputs/PHASE_COMPLETION_TEMPLATE.md)
+- [PRE_COMPACTION_CHECKLIST.md](computer:///mnt/user-data/outputs/PRE_COMPACTION_CHECKLIST.md)
+- [READY_TO_PASTE_PROMPTS.md](computer:///mnt/user-data/outputs/READY_TO_PASTE_PROMPTS.md)
+
+### Mid-Phase Compaction Files
+- [MID_PHASE_COMPACTION_PROCESS.md](computer:///mnt/user-data/outputs/MID_PHASE_COMPACTION_PROCESS.md)
+- [MID_PHASE_COMPACTION_GUIDE.md](computer:///mnt/user-data/outputs/MID_PHASE_COMPACTION_GUIDE.md)
+- [MID_PHASE_QUICK_PROMPT.md](computer:///mnt/user-data/outputs/MID_PHASE_QUICK_PROMPT.md)
+
+### Quick Reference Files
+- [COMPACTION_DECISION_TREE.md](computer:///mnt/user-data/outputs/COMPACTION_DECISION_TREE.md)
+- [COMPACTION_QUICK_REFERENCE.md](computer:///mnt/user-data/outputs/COMPACTION_QUICK_REFERENCE.md)
+- [PHASE_IMPLEMENTATION_PROMPT.md](computer:///mnt/user-data/outputs/PHASE_IMPLEMENTATION_PROMPT.md)
+
+### Implementation Plan
+- [IMPLEMENTATION_PLAN.md](computer:///mnt/user-data/outputs/IMPLEMENTATION_PLAN.md) - **36KB, 7 phases, 96 tasks**
+
+## 📋 Project Summary
+
+**Name**: Claude Code as Data Formulator Proxy  
+**Goal**: Integrate Claude Code CLI as a local LLM engine for natural language data analysis
+
+**Available Input Documents**: 3 of 5 (requirements.md, architecture.md, implementation.md)  
+**Missing**: objective.md, R&D.md (noted in Phase 0 tasks)
+
+**Implementation**: 7 phases covering ~47 days of development
+- Phase 0: Input synthesis & planning (3 days)
+- Phases 1-7: Core implementation through production readiness (44 days)
+
+The IMPLEMENTATION_PLAN.md is comprehensive with 96 detailed tasks mapped to 251 requirements from your specification.
+
+**Ready to begin Phase 0** when you approve the plan.
+
+```
+
+
+```
+User:
+
+So once I provide The ready to paste prompt number 1 to the model Is that all I should supply along with all of the files? Or do I give it any other direction?
+
+```
+
+```
+Sonnet:
+
+**Just the prompt + the files is all you need.** Here's exactly what to do:
+
+## Starting a New Session for Phase 0
+
+### 1. Upload These Files:
+**Workflow files (all 12):**
+- All the .md files I just created
+- The `docs/` directory (empty for now)
+
+**Input documents (the 3 you have):**
+- requirements.md
+- architecture.md  
+- implementation.md
+
+### 2. Paste the Phase 0 Prompt:
+Copy the entire prompt from READY_TO_PASTE_PROMPTS.md (Phase 0 section) and paste it.
+
+### 3. That's It - No Additional Direction Needed
+
+The prompt is **complete and self-directing**. It tells the model exactly what to do:
+
+```
+1. Read the input files (using @ references)
+2. Create TodoWrite list
+3. Present plan for YOUR approval
+4. Execute only after you approve
+5. Mark tasks complete as it goes
+6. Create completion report
+7. Update IMPLEMENTATION_PLAN.md
+```
+
+## What Happens Next
+
+The model will:
+1. **Read** all the files it needs (it knows which ones from the @ references)
+2. **Create** a comprehensive TodoWrite list for Phase 0's 8 tasks
+3. **Present** an execution plan and **WAIT for your approval**
+4. **Execute** tasks only after you say "approved" or similar
+5. **Self-direct** through all Phase 0 tasks following the workflow
+
+## Do NOT:
+- ❌ Give extra instructions or try to "help" - the workflow is complete
+- ❌ Tell it how to do the tasks - it has the architecture and requirements
+- ❌ Worry about it forgetting - the workflow handles context management
+- ❌ Micromanage - trust the structured process
+
+## DO:
+- ✅ Review the TodoWrite list when presented
+- ✅ Approve (or request changes to) the execution plan
+- ✅ Let it work through tasks systematically
+- ✅ Check the completion report at the end
+
+The beauty of this workflow is that **the prompts ARE the direction**. They're carefully crafted to be complete, unambiguous, and self-contained.
+
+```
+User:
+
+What are your thoughts on using hooks or commands or skills Created for Claude Code to automate this to a degree. Is that possible? And if so, what would I add And where?
+```
+```
+Sonnet:
+
+**Excellent question.** Yes, absolutely - a **custom Skill** for Claude Code would be the perfect automation layer. Here's what I'd recommend:
+
+## 🎯 Best Approach: Create a "Project Workflow" Skill
+
+Skills are ideal for this because they:
+- Persist across all conversations
+- Provide specialized knowledge/workflows
+- Don't require coding (unlike MCP servers)
+- Can reference your specific file structure
+
+## What the Skill Would Automate
+
+### 1. **Automatic File Reading**
+Instead of you typing `@IMPLEMENTATION_PLAN.md`, the skill tells Claude:
+- "Always read IMPLEMENTATION_PLAN.md at start of each session"
+- "Auto-load the latest PHASE_X_COMPLETION.md"
+- "Check for checkpoint files first"
+
+### 2. **Automatic TodoWrite Sync**
+The skill would include instructions like:
+- "When marking a task done in IMPLEMENTATION_PLAN.md, also mark it in TodoWrite"
+- "Verify both are in sync before phase completion"
+
+### 3. **Smart File Creation**
+- "When creating phase completion report, use exact template structure"
+- "Auto-generate filename with current date for checkpoints"
+- "Always save completion reports to docs/ directory"
+
+### 4. **Verification Automation**
+- "Run verification commands before marking phase complete"
+- "Check PRE_COMPACTION_CHECKLIST.md items automatically"
+
+### 5. **Context Recovery**
+- "On new session, determine if recovering from compaction"
+- "If checkpoint exists, load it first; otherwise load latest completion report"
+
+## 📁 Where to Add It
+
+Create this file structure:
+
+```
+/mnt/skills/user/project-workflow/
+├── SKILL.md              ← Main skill definition
+└── README.md             ← Documentation
+```
+
+## 📝 What to Put in SKILL.md
+
+Here's a concrete example:
+
+```markdown
+# Project Workflow Management Skill
+
+## Purpose
+Automate structured project execution with phase-based development, context compaction, and comprehensive documentation.
+
+## When to Use
+This skill activates automatically when working on projects with:
+- IMPLEMENTATION_PLAN.md file present
+- Phase-based task structure
+- docs/ directory with completion reports
+
+## Core Behaviors
+
+### Session Start Protocol
+1. **Auto-check for context recovery**:
+   - Look for `IMPLEMENTATION_PLAN.md` 
+   - Check current phase status
+   - If checkpoint exists: Load checkpoint first
+   - If phase complete: Load latest completion report
+
+2. **Auto-load critical files**:
+   - IMPLEMENTATION_PLAN.md (current state)
+   - QUICKSTART_AFTER_COMPACTION.md (recovery protocol)
+   - Latest PHASE_[N]_COMPLETION.md or CHECKPOINT file
+
+### During Phase Execution
+
+#### TodoWrite + Plan Sync
+- When marking task complete in TodoWrite: Also mark [x] in IMPLEMENTATION_PLAN.md
+- When marking task in IMPLEMENTATION_PLAN.md: Also mark in TodoWrite
+- Before phase completion: Verify both match
+
+#### File Creation Automation
+When creating phase completion report:
+```
+1. Copy PHASE_COMPLETION_TEMPLATE.md
+2. Rename to docs/PHASE_[N]_COMPLETION.md (use actual phase number)
+3. Fill ALL sections (no placeholders left)
+4. Include verification commands in checklist
+5. Confirm file created before marking phase complete
+```
+
+When creating checkpoint:
+```
+1. Use MID_PHASE_COMPACTION_GUIDE.md as template
+2. Auto-generate filename: docs/PHASE_[N]_CHECKPOINT_[YYYY-MM-DD].md
+3. Use today's date automatically
+4. Include TodoWrite snapshot
+5. List next immediate steps clearly
+```
+
+#### IMPLEMENTATION_PLAN.md Updates
+Auto-update these fields:
+- Mark completed tasks with [x]
+- Update progress percentages
+- Update "Current Phase" indicator
+- Update "Overall Progress" percentage
+- Add checkpoint reference if mid-phase compaction
+
+### Phase Completion Protocol
+
+Before marking phase complete:
+1. **Auto-verify PRE_COMPACTION_CHECKLIST.md**:
+   - Check all deliverables exist
+   - Verify tests pass
+   - Confirm TodoWrite cleared
+   
+2. **Auto-create completion report**:
+   - Use template
+   - Fill all required sections
+   - Include actual verification commands
+
+3. **Auto-update IMPLEMENTATION_PLAN.md**:
+   - Mark phase status "✅ Complete"
+   - Update all progress indicators
+   - Set next phase as current
+
+### Context Compaction Protocol
+
+#### Before Compaction
+Automatically check:
+- [ ] Completion report exists OR checkpoint created
+- [ ] IMPLEMENTATION_PLAN.md updated
+- [ ] TodoWrite matches plan
+- [ ] All verification commands run successfully
+
+Alert user if any item fails.
+
+#### After Compaction Recovery
+1. Read QUICKSTART_AFTER_COMPACTION.md first
+2. Determine recovery path (complete vs. in-progress)
+3. Load appropriate document (completion report or checkpoint)
+4. Summarize current state before continuing
+
+## Error Prevention
+
+### Mandatory Verifications
+Before marking ANY phase complete:
+```bash
+# Verify files exist
+ls docs/PHASE_[N]_COMPLETION.md
+
+# Verify all tasks marked
+grep -c "\[ \]" IMPLEMENTATION_PLAN.md  # Should be 0 for current phase
+
+# Verify TodoWrite cleared
+# Check TodoWrite is empty
+```
+
+### File Naming Enforcement
+- Phase completion: ALWAYS `docs/PHASE_[N]_COMPLETION.md`
+- Checkpoint: ALWAYS `docs/PHASE_[N]_CHECKPOINT_[YYYY-MM-DD].md`
+- Use actual numbers and dates, never leave placeholders
+
+### Update Synchronization
+Maintain consistency:
+- TodoWrite status ↔ IMPLEMENTATION_PLAN.md checkboxes
+- Phase status ↔ Completion reports
+- Progress % ↔ Completed task count
+
+## Smart Defaults
+
+### File References
+When user says "the plan": Mean IMPLEMENTATION_PLAN.md
+When user says "the template": Mean PHASE_COMPLETION_TEMPLATE.md
+When user says "latest completion": Auto-find most recent PHASE_X_COMPLETION.md
+
+### Phase Numbers
+Auto-detect current phase from IMPLEMENTATION_PLAN.md "Current Phase" field
+Use in all file generation without asking
+
+### Date Handling
+Auto-use today's date for checkpoints (YYYY-MM-DD format)
+Auto-use ISO format for timestamps (YYYY-MM-DD HH:MM)
+
+## Quality Checks
+
+Before presenting completion report to user:
+1. Verify no placeholder text remains ([...], [X], [TODO])
+2. Verify all verification commands are actual bash commands
+3. Verify progress percentages are calculated correctly
+4. Verify file paths exist and are correct
+
+## Interaction Style
+
+### DO:
+- Proactively verify checklist items
+- Auto-suggest next steps based on phase
+- Remind about mandatory verifications
+- Flag inconsistencies between TodoWrite and plan
+
+### DON'T:
+- Wait for user to ask about syncing TodoWrite
+- Leave placeholder text in generated files
+- Skip verification steps
+- Ask about phase number (auto-detect it)
+
+## Integration with Prompts
+
+This skill enhances but doesn't replace READY_TO_PASTE_PROMPTS.md:
+- Prompts provide the **what** (execute phase X)
+- Skill provides the **how** (automated workflow steps)
+- Together they create seamless execution
+
+## Example Session Flow
+
+```
+User uploads files and pastes Phase 1 prompt
+  ↓
+Skill auto-loads: IMPLEMENTATION_PLAN.md, PHASE_0_COMPLETION.md
+  ↓
+Skill reminds: "Current phase is 1, previous phase 0 is complete"
+  ↓
+User approves execution plan
+  ↓
+As tasks complete, skill auto-syncs TodoWrite ↔ Plan
+  ↓
+All tasks done, skill auto-checks PRE_COMPACTION_CHECKLIST.md
+  ↓
+Skill creates completion report with no placeholders
+  ↓
+Skill updates IMPLEMENTATION_PLAN.md with all progress
+  ↓
+Skill confirms: "Phase 1 complete, ready for compaction"
+```
+
+## Commands Reference
+
+### Quick Verification
+User can say: "Check if ready for compaction"
+Skill runs PRE_COMPACTION_CHECKLIST.md automatically
+
+### Quick Recovery
+User can say: "Recover context"
+Skill follows QUICKSTART_AFTER_COMPACTION.md protocol
+
+### Quick Status
+User can say: "Project status"
+Skill summarizes current phase, progress, recent completions
+```
+
+## 🚀 How to Install
+
+1. **Create the skill directory**:
+```bash
+mkdir -p ~/.claude/skills/project-workflow
+```
+
+2. **Save the SKILL.md** content above to:
+```bash
+~/.claude/skills/project-workflow/SKILL.md
+```
+
+3. **Enable in Claude Code**:
+```bash
+claude config set skills.enabled true
+claude config add skills.paths ~/.claude/skills/project-workflow
+```
+
+## 💡 Benefits You'll Get
+
+1. **Less Manual Work**: No more remembering to update both TodoWrite and the plan
+2. **Fewer Errors**: Auto-verification prevents skipped steps
+3. **Faster Recovery**: Context recovery is automatic
+4. **Better Quality**: No placeholder text in generated files
+5. **Consistent Process**: Same workflow every time
+
+## ⚠️ One Caveat
+
+The skill provides **instructions**, not **automation** in the traditional sense. Claude still:
+- Reads the files
+- Makes the updates
+- Creates the reports
+
+But the skill makes it **automatic** in that Claude does these things **without you asking** - it's built into the workflow behavior.
+
+Would you like me to create the complete SKILL.md file ready to install?
+```
+```
+User:
+
+Would hooks be utilized by the skill, or would it just prompt me to approve the next step in the workflow?
+```
+
+```
+Sonnet:
+
+**Great question** - this gets at the heart of automation vs. control. The answer is: **You'd want BOTH, strategically.**
+
+## 🎯 Hybrid Approach: Hooks + Skill + Approval Gates
+
+Here's how I'd structure it:
+
+### **Hooks = Silent Automation** (No approval needed)
+For routine, safe operations that should "just happen"
+
+### **Skill = Behavioral Guidance** (Claude follows automatically)
+For workflow steps that need intelligence but not approval
+
+### **Approval Gates = Critical Decisions** (You must confirm)
+For significant actions like phase completion, compaction
+
+---
+
+## 🔧 Concrete Example: Hook Setup
+
+Create `~/.claude/hooks/project-workflow/`:
+
+### **Hook 1: Session Start** (Auto-loads context)
+```yaml
+# session-start.yaml
+name: project_workflow_session_start
+trigger: session_start
+condition: file_exists("IMPLEMENTATION_PLAN.md")
+action: |
+  # Silently load critical files
+  - Read IMPLEMENTATION_PLAN.md
+  - Determine current phase from plan
+  - Check for checkpoint files
+  - If checkpoint exists: Load checkpoint
+  - Else: Load latest completion report
+  - Summarize current state
+approval_required: false  # ← Automatic, no prompt
+```
+
+**What you see:**
+```
+Session started. Recovered context from Phase 2 (checkpoint found).
+Current: Task 2.7 in progress. 6/15 tasks complete.
+Ready to continue.
+```
+
+### **Hook 2: File Change Sync** (Auto-syncs TodoWrite ↔ Plan)
+```yaml
+# file-changed.yaml
+name: sync_todo_with_plan
+trigger: file_changed
+files: 
+  - IMPLEMENTATION_PLAN.md
+action: |
+  # When plan updated, sync TodoWrite
+  - Extract changed task statuses
+  - Update matching TodoWrite items
+  - Confirm: "Synced TodoWrite with plan changes"
+approval_required: false  # ← Silent sync
+```
+
+**What you see:**
+```
+✓ Synced 2 TodoWrite items with IMPLEMENTATION_PLAN.md updates
+```
+
+### **Hook 3: Pre-Compaction Check** (Auto-verifies, but asks before compacting)
+```yaml
+# pre-compaction.yaml
+name: pre_compaction_verification
+trigger: command
+command: "/compact-ready"
+action: |
+  # Run all PRE_COMPACTION_CHECKLIST.md items
+  - Check completion report exists
+  - Check all tasks marked [x]
+  - Check TodoWrite cleared
+  - Check tests pass
+  - Present results with ✓ or ✗
+approval_required: true  # ← You approve if all ✓
+```
+
+**What you see:**
+```
+Pre-Compaction Verification:
+✓ Completion report exists: docs/PHASE_2_COMPLETION.md
+✓ All tasks marked complete: 15/15
+✓ TodoWrite cleared: 0 items remaining
+✓ Tests passing: 45/45 tests passed
+
+Ready to compact? (yes/no)
+```
+
+---
+
+## 🎭 What Happens With vs. Without Hooks
+
+### **WITHOUT Hooks** (Skill only):
+```
+You: [paste Phase 1 prompt]
+Claude: Let me read the files... [reads 12 files]
+Claude: Current phase is 0, marked complete. Starting Phase 1...
+Claude: Here's my TodoWrite list... [shows 12 tasks]
+You: Approved
+Claude: [works on tasks]
+You: Mark task 1.3 complete
+Claude: Marked in TodoWrite. Updating IMPLEMENTATION_PLAN.md...
+Claude: Updated plan. Task 1.3 now [x].
+You: Are we ready for compaction?
+Claude: Let me check... [manually checks 6 items]
+Claude: Yes, all items verified.
+```
+
+### **WITH Hooks** (Automated):
+```
+You: [paste Phase 1 prompt]
+Claude: ✓ Auto-loaded context: Phase 0 complete, starting Phase 1
+Claude: Here's my TodoWrite list... [shows 12 tasks]
+You: Approved
+Claude: [works on tasks]
+Claude: ✓ Task 1.3 complete (auto-synced with plan)
+You: /compact-ready
+Claude: Pre-Compaction Verification:
+        ✓ All items verified
+        Ready to compact? 
+You: yes
+```
+
+**Difference**: Hooks eliminate ~8 manual prompts per phase.
+
+---
+
+## 📋 Recommended Hook Structure
+
+### **Tier 1: Always Automatic** (No approval)
+- Session start context loading
+- File sync (TodoWrite ↔ Plan)
+- Progress percentage calculations
+- File existence checks
+
+### **Tier 2: Auto-verify, Prompt Result** (Shows what happened)
+- Pre-compaction checklist
+- Phase completion verification
+- Test running
+- File validation
+
+### **Tier 3: Always Ask** (Critical actions)
+- Phase completion confirmation
+- Context compaction
+- File deletion/overwriting
+- Plan structure changes
+
+---
+
+## 🛠️ How to Implement
+
+### **Option A: Full Automation** (Recommended)
+Create hook files in `~/.claude/hooks/project-workflow/`:
+
+```bash
+~/.claude/hooks/project-workflow/
+├── session-start.yaml       # Auto-load context
+├── task-complete.yaml       # Auto-sync on task done
+├── pre-compaction.yaml      # Auto-verify checklist
+└── phase-boundary.yaml      # Prompt before phase change
+```
+
+### **Option B: Skill Commands** (Middle ground)
+Add to SKILL.md:
+
+```markdown
+## Custom Commands
+
+User can trigger with simple commands:
+
+/recover        → Auto-load context (like session-start hook)
+/sync           → Force TodoWrite ↔ Plan sync
+/verify         → Run pre-compaction checklist
+/status         → Show current phase/progress
+```
+
+Claude recognizes these and runs the automation.
+
+### **Option C: Minimal** (Just the Skill)
+No hooks, but Skill tells Claude to proactively:
+- Offer to sync after task completion
+- Suggest running verification
+- Remind about checklist items
+
+You still approve each step.
+
+---
+
+## 💡 My Recommendation
+
+**Start with Option B (Skill Commands)**, then add hooks later if you want more automation:
+
+1. **Week 1**: Use just the Skill
+   - See what's repetitive
+   - Understand the workflow
+   - Build confidence
+
+2. **Week 2**: Add session-start hook
+   - Auto-load context (biggest time saver)
+   - Everything else still manual
+
+3. **Week 3**: Add sync hook
+   - Auto-sync TodoWrite
+   - Reduces errors
+
+4. **Week 4**: Add pre-compaction hook
+   - Auto-verify before compaction
+   - Final quality gate
+
+This **progressive automation** lets you stay in control while learning what automation helps vs. hinders.
+
+---
+
+## ⚡ Quick Answer to Your Question
+
+**Without hooks**: Skill prompts you like "Should I sync TodoWrite now?" (you approve)
+
+**With hooks**: It just happens silently, you see "✓ Synced TodoWrite" notification
+
+**Best approach**: Hooks for routine stuff (loading, syncing), approval for big decisions (phase completion, compaction)
+
+Want me to create the actual hook YAML files ready to use?
+
+```
+
+```
+
+User:
+
+Could you create the skill document that works whether Hooks or commands are created But if they are created, it also works and flows with those So could you create the skill document that works with or without hooks and commands and also create the skill the hook document in case that works and I wanna use it, and create any command documents if required. Does that make sense?
+
+
+```
+
+
+```
+
+Sonnet:
+
+**Perfect!** Yes, that makes complete sense. I'll create a **smart skill** that adapts based on what's available, plus all the hook files you might use later.
+
+Let me create these files:Perfect! Everything is created. Here's what you have:
+
+## 📦 Complete Package - Ready to Use
+
+### Core Workflow Files (12 files)
+All the workflow management files for the structured project process:
+- [IMPLEMENTATION_PLAN.md](computer:///mnt/user-data/outputs/IMPLEMENTATION_PLAN.md) - 7 phases, 96 tasks
+- [QUICKSTART_AFTER_COMPACTION.md](computer:///mnt/user-data/outputs/QUICKSTART_AFTER_COMPACTION.md)
+- [READY_TO_PASTE_PROMPTS.md](computer:///mnt/user-data/outputs/READY_TO_PASTE_PROMPTS.md)
+- [PRE_COMPACTION_CHECKLIST.md](computer:///mnt/user-data/outputs/PRE_COMPACTION_CHECKLIST.md)
+- [PHASE_COMPLETION_TEMPLATE.md](computer:///mnt/user-data/outputs/PHASE_COMPLETION_TEMPLATE.md)
+- [FILE_UPDATE_GUIDE.md](computer:///mnt/user-data/outputs/FILE_UPDATE_GUIDE.md)
+- Plus 6 more workflow support files
+
+### Skill Package (project-workflow-skill/)
+The automation layer that works with or without hooks:
+- [SKILL.md](computer:///mnt/user-data/outputs/project-workflow-skill/SKILL.md) - Smart adaptive skill (16KB)
+- [COMMANDS.md](computer:///mnt/user-data/outputs/project-workflow-skill/COMMANDS.md) - 15 workflow commands (13KB)
+- [README.md](computer:///mnt/user-data/outputs/project-workflow-skill/README.md) - Installation guide (10KB)
+
+### Optional Hooks (project-workflow-skill/hooks/)
+For maximum automation:
+- session-start.yaml - Auto-loads context
+- task-complete.yaml - Auto-syncs TodoWrite
+- pre-compaction.yaml - Auto-verifies readiness
+- checkpoint-create.yaml - Auto-creates checkpoints
+- [hooks/README.md](computer:///mnt/user-data/outputs/project-workflow-skill/hooks/README.md) - Setup guide
+
+## 🎯 Key Features
+
+**The skill is SMART** - it detects what you have:
+- **Skill only**: Prompts for approval (full control)
+- **Skill + commands**: Type `/sync`, `/status` (shortcuts)
+- **Skill + commands + hooks**: Silent automation (max efficiency)
+
+**Critical actions ALWAYS require approval** (even with full automation):
+- Phase completion
+- Context compaction
+- Major file changes
+
+## ✅ Next Steps
+
+1. **Start with Phase 0** using the workflow files alone (learn the process)
+2. **Install the skill** when ready for assistance (week 2)
+3. **Add hooks** when comfortable with automation (week 3-4)
+
+The system grows with you from manual to fully automated.
+
+```

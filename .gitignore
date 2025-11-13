@@ -1,0 +1,97 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+
+# Environment variables
+.env
+.env.local
+*.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+*.cover
+.cache
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Linting
+.ruff_cache/
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Data Formulator (external dependency in separate directory)
+# Note: Data Formulator is in /mnt/c/python/data-formulator/ (with hyphen)
+
+# Documentation builds
+docs/_build/
+docs/api/_build/
+
+# OS
+Thumbs.db
+
+# Claude Code workflow (keep these)
+#.claude/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Project-specific
+# API keys and secrets
+api-keys.env
+secrets/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Node modules (if any)
+node_modules/

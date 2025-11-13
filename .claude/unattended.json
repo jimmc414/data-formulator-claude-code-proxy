@@ -1,0 +1,79 @@
+{
+  "_comment": "Unattended Mode Configuration for Workflow Automation",
+  "_version": "1.0",
+
+  "enabled": "auto-detect",
+  "_enabled_options": ["auto-detect", "always", "never"],
+  "_enabled_description": "auto-detect: Enable when --dangerously-skip-permissions detected | always: Always use unattended mode | never: Disable unattended mode",
+
+  "countdown_durations": {
+    "_description": "Countdown durations in seconds before auto-approval",
+    "immediate": 0,
+    "small_plan": 10,
+    "medium_plan": 20,
+    "large_plan": 30,
+    "phase_completion": 30,
+    "compaction": 30,
+    "error_state": 0,
+    "_plan_size_rules": "small: <5 steps | medium: 5-10 steps | large: >10 steps"
+  },
+
+  "planning": {
+    "_description": "Planning behavior settings",
+    "always_plan_first": true,
+    "show_time_estimates": true,
+    "track_actual_time": true,
+    "compare_estimate_vs_actual": true,
+    "show_step_progress": true,
+    "plan_quality_check": true
+  },
+
+  "safety": {
+    "_description": "Safety and error handling",
+    "pause_on_errors": true,
+    "pause_on_test_failures": true,
+    "pause_on_build_failures": true,
+    "require_all_tests_pass": true,
+    "show_countdown_warnings": true,
+    "allow_skip_tests": false,
+    "max_retry_attempts": 3
+  },
+
+  "visibility": {
+    "_description": "Output and logging settings",
+    "show_detailed_progress": true,
+    "show_file_changes": true,
+    "show_command_output": true,
+    "log_all_actions": true,
+    "show_time_tracking": true,
+    "use_visual_markers": true,
+    "progress_update_frequency": "per_step"
+  },
+
+  "interrupts": {
+    "_description": "Interrupt behavior",
+    "allow_stop": true,
+    "allow_pause": true,
+    "allow_revise": true,
+    "allow_skip": false,
+    "countdown_cancellable": true,
+    "show_interrupt_options": true
+  },
+
+  "notifications": {
+    "_description": "Notification settings (future feature)",
+    "notify_on_phase_complete": false,
+    "notify_on_error": false,
+    "notify_on_long_operation": false,
+    "long_operation_threshold_minutes": 60
+  },
+
+  "advanced": {
+    "_description": "Advanced settings",
+    "parallel_execution": false,
+    "cache_plans": true,
+    "auto_create_checkpoints": true,
+    "checkpoint_frequency_tasks": 5,
+    "verbose_logging": false
+  }
+}
