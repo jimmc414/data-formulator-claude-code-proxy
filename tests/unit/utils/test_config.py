@@ -11,8 +11,8 @@ Tests cover:
 """
 
 import os
+from collections.abc import Generator
 from pathlib import Path
-from typing import Generator
 
 import pytest
 import yaml
@@ -30,7 +30,7 @@ from src.utils.config import (
 
 
 @pytest.fixture
-def temp_config_file(tmp_path: Path) -> Generator[Path, None, None]:
+def temp_config_file(tmp_path: Path) -> Path:
     """Create temporary YAML config file for testing."""
     config_data = {
         "environment": "staging",
@@ -48,7 +48,7 @@ def temp_config_file(tmp_path: Path) -> Generator[Path, None, None]:
     with open(config_file, "w") as f:
         yaml.dump(config_data, f)
 
-    yield config_file
+    return config_file
 
 
 @pytest.fixture
@@ -59,9 +59,19 @@ def clean_env() -> Generator[None, None, None]:
 
     # Clear config-related env vars
     env_vars_to_clear = [
-        key for key in os.environ.keys()
-        if key.startswith(("CLI_POOL__", "DATA_FORMULATOR__", "FALLBACK__",
-                          "LOGGING__", "MONITORING__", "ENVIRONMENT", "DEBUG"))
+        key
+        for key in os.environ.keys()
+        if key.startswith(
+            (
+                "CLI_POOL__",
+                "DATA_FORMULATOR__",
+                "FALLBACK__",
+                "LOGGING__",
+                "MONITORING__",
+                "ENVIRONMENT",
+                "DEBUG",
+            )
+        )
     ]
     for key in env_vars_to_clear:
         os.environ.pop(key, None)
@@ -391,6 +401,7 @@ def test_reload_config_creates_new_instance(clean_env, monkeypatch):
 
 def test_get_config_loads_yaml_if_exists(temp_config_file: Path, clean_env, monkeypatch):
     """Test get_config() loads from YAML if file exists."""
+
     # Mock Path.exists to return True and provide correct path
     def mock_exists(self):
         return self == Path("config/config.yaml")

@@ -1,97 +1,95 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
 
-# Virtual Environments
-venv/
-ENV/
-env/
-.venv
+# Outputs
+*_output.txt
+output.txt
 
-# Environment variables
+# Env
 .env
-.env.local
-*.env
 
-# IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
+# Editors
+.project
+.settings
+.springBeans
+**/.favorites.json
+**/.idea
+**/.vscode
+**/*.Session.vim
+**/*.sw[a-z]
+**/*.vim
+**/*.zwc
+**/*~
 
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
-.tox/
-.nox/
-.hypothesis/
-*.cover
-.cache
+# OS generated files
+**/._*
+**/.AppleDouble
+**/.dccache
+**/.dropbox
+**/.dropbox.attr
+**/.dropbox.cache
+**/.DS_Store
+**/.DS_STORE
+**/.lnk
+**/.LSOverride
+**/$RECYCLE.BIN/
+**/Desktop.ini
+**/ehthumbs.db
+**/Thumbs.db
 
-# Type checking
-.mypy_cache/
-.dmypy.json
-dmypy.json
-.pyre/
-.pytype/
+# Files that might appear in the root of a volume
+**/.com.apple.timemachine.donotpresent
+**/.DocumentRevisions-V100
+**/.fseventsd
+**/.Spotlight-V100
+**/.TemporaryItems
+**/.Trashes
+**/.VolumeIcon.icns
 
-# Linting
-.ruff_cache/
+# Directories potentially created on remote AFP share
+**/.apdisk
+**/.AppleDB
+**/.AppleDesktop
+**/Network Trash Folder
+**/Temporary Items
+
+# Temp files
+**/.temp
+**/.tmp
+tmp/
+
+# Files that commonly contain secrets
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.p12
+**/*.jks
+**/*.keystore
+**/*.pkcs12
+**/*.pkcs8
+**/*.pkpass
+**/*.secrets
 
 # Logs
-logs/
-*.log
-*.log.*
+**/*.log
 
-# Data Formulator (external dependency in separate directory)
-# Note: Data Formulator is in /mnt/c/python/data-formulator/ (with hyphen)
+# Build directories
+**/_build/
+**/dist
+build/
+out/
+target/
 
-# Documentation builds
-docs/_build/
-docs/api/_build/
-
-# OS
-Thumbs.db
-
-# Claude Code workflow (keep these)
-#.claude/
-
-# Temporary files
-tmp/
-temp/
-*.tmp
-
-# Project-specific
-# API keys and secrets
-api-keys.env
-secrets/
-
-# Database files
-*.db
-*.sqlite
-*.sqlite3
-
-# Node modules (if any)
-node_modules/
+# Python
+__pycache__/
+__pypackages__/
+.ipynb_checkpoints
+*$py.class
+celerybeat-schedule
+develop-eggs/
+dmypy.json
+eggs/
+ipython_config.py
+local_settings.py
+pip-delete-this-directory.txt
+pip-log.txt
+pip-wheel-metadata/
+venv

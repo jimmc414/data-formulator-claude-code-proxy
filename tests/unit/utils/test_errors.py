@@ -16,11 +16,11 @@ Tests cover:
 import pytest
 
 from src.utils.errors import (
+    CircuitBreakerOpen,
     CLIAuthenticationError,
     CLIError,
     CLIProcessError,
     CLITimeoutError,
-    CircuitBreakerOpen,
     ConfigurationError,
     ContextError,
     ConversationError,
@@ -30,7 +30,6 @@ from src.utils.errors import (
     ProxyError,
     TransformationError,
 )
-
 
 # ============================================================================
 # Base Exception Tests
@@ -203,9 +202,7 @@ def test_cli_process_error_catch_with_cli_error():
 
 def test_cli_timeout_error_creation():
     """Test CLITimeoutError can be created."""
-    error = CLITimeoutError(
-        "Request timed out", timeout_seconds=30, elapsed_seconds=45.2
-    )
+    error = CLITimeoutError("Request timed out", timeout_seconds=30, elapsed_seconds=45.2)
 
     assert error.message == "Request timed out"
     assert error.code == "CLI-TOUT-001"
@@ -264,9 +261,7 @@ def test_data_formulator_api_error_with_5xx():
 
 def test_data_formulator_api_error_without_status_code():
     """Test DataFormulatorAPIError without status code (connection error)."""
-    error = DataFormulatorAPIError(
-        "Connection refused", endpoint="/api/transform", method="POST"
-    )
+    error = DataFormulatorAPIError("Connection refused", endpoint="/api/transform", method="POST")
 
     assert error.message == "Connection refused"
     assert "Ensure Data Formulator backend is running" in error.suggestion

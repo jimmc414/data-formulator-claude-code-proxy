@@ -15,8 +15,6 @@ import json
 import logging
 import sys
 from pathlib import Path
-from typing import Generator
-from unittest.mock import MagicMock, patch
 
 import pytest
 import structlog
@@ -37,11 +35,11 @@ from src.utils.logging import (
 
 
 @pytest.fixture
-def temp_log_dir(tmp_path: Path) -> Generator[Path, None, None]:
+def temp_log_dir(tmp_path: Path) -> Path:
     """Create temporary directory for log files."""
     log_dir = tmp_path / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
-    yield log_dir
+    return log_dir
 
 
 @pytest.fixture

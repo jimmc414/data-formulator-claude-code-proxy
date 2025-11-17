@@ -67,7 +67,7 @@ See `IMPLEMENTATION_PLAN.md` for detailed phase breakdown.
 ```bash
 # Clone repository
 git clone <repository-url>
-cd data_formulator
+cd data-formulator-claude-code-proxy
 
 # Create virtual environment
 python -m venv venv
@@ -111,7 +111,7 @@ python src/main.py
 ### Project Structure
 
 ```
-data_formulator/
+data-formulator-claude-code-proxy/
 ├── src/                    # Source code
 │   ├── cli_pool/          # Claude Code CLI process pool management
 │   ├── provider/          # Custom LiteLLM provider

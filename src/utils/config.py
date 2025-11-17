@@ -11,7 +11,7 @@ Environment variables have highest priority, allowing deployment-specific overri
 """
 
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, Field, field_validator
@@ -29,42 +29,25 @@ class CLIPoolConfig(BaseModel):
         timeout: Request timeout in seconds (5-300, default 30)
         model: Claude model identifier
         max_tokens: Maximum tokens per request (256-8192, default 4096)
+        max_queue_size: Maximum pending requests in queue (1-100, default 20)
         health_check_interval: Seconds between health checks (default 60)
         max_retries: Maximum retry attempts for failed requests (0-5, default 2)
     """
 
     pool_size: int = Field(
-        default=4,
-        ge=1,
-        le=16,
-        description="Number of persistent CLI processes in the pool"
+        default=4, ge=1, le=16, description="Number of persistent CLI processes in the pool"
     )
-    timeout: int = Field(
-        default=30,
-        ge=5,
-        le=300,
-        description="Request timeout in seconds"
-    )
-    model: str = Field(
-        default="claude-sonnet-4-20250514",
-        description="Claude model identifier"
-    )
-    max_tokens: int = Field(
-        default=4096,
-        ge=256,
-        le=8192,
-        description="Maximum tokens per request"
+    timeout: int = Field(default=30, ge=5, le=300, description="Request timeout in seconds")
+    model: str = Field(default="claude-sonnet-4-20250514", description="Claude model identifier")
+    max_tokens: int = Field(default=4096, ge=256, le=8192, description="Maximum tokens per request")
+    max_queue_size: int = Field(
+        default=20, ge=1, le=100, description="Maximum number of queued requests"
     )
     health_check_interval: int = Field(
-        default=60,
-        ge=10,
-        description="Seconds between health checks for CLI processes"
+        default=60, ge=10, description="Seconds between health checks for CLI processes"
     )
     max_retries: int = Field(
-        default=2,
-        ge=0,
-        le=5,
-        description="Maximum retry attempts for failed requests"
+        default=2, ge=0, le=5, description="Maximum retry attempts for failed requests"
     )
 
 
@@ -82,33 +65,21 @@ class DataFormulatorConfig(BaseModel):
     """
 
     base_url: str = Field(
-        default="http://localhost:5000",
-        description="Base URL for Data Formulator backend API"
+        default="http://localhost:5000", description="Base URL for Data Formulator backend API"
     )
-    timeout: int = Field(
-        default=30,
-        ge=5,
-        le=120,
-        description="Request timeout in seconds"
-    )
+    timeout: int = Field(default=30, ge=5, le=120, description="Request timeout in seconds")
     max_connections: int = Field(
-        default=5,
-        ge=1,
-        le=20,
-        description="Maximum persistent HTTP connections"
+        default=5, ge=1, le=20, description="Maximum persistent HTTP connections"
     )
     retry_attempts: int = Field(
-        default=3,
-        ge=0,
-        le=5,
-        description="Number of retry attempts for failed requests"
+        default=3, ge=0, le=5, description="Number of retry attempts for failed requests"
     )
 
     @field_validator("base_url")
     @classmethod
     def validate_base_url(cls, v: str) -> str:
         """Validate base_url is a valid HTTP/HTTPS URL."""
-        if not (v.startswith("http://") or v.startswith("https://")):
+        if not v.startswith(("http://", "https://")):
             raise ValueError("base_url must start with http:// or https://")
         if v.endswith("/"):
             v = v.rstrip("/")
@@ -128,25 +99,18 @@ class FallbackConfig(BaseModel):
         reset_timeout: Seconds before attempting to close circuit (default 60)
     """
 
-    enabled: bool = Field(
-        default=True,
-        description="Enable automatic fallback to Anthropic API"
-    )
-    api_key: Optional[str] = Field(
-        default=None,
-        description="Anthropic API key for fallback (load from environment)"
+    enabled: bool = Field(default=True, description="Enable automatic fallback to Anthropic API")
+    api_key: str | None = Field(
+        default=None, description="Anthropic API key for fallback (load from environment)"
     )
     failure_threshold: int = Field(
-        default=5,
-        ge=1,
-        le=20,
-        description="Number of consecutive failures before opening circuit"
+        default=5, ge=1, le=20, description="Number of consecutive failures before opening circuit"
     )
     reset_timeout: int = Field(
         default=60,
         ge=10,
         le=600,
-        description="Seconds before attempting to close circuit (half-open state)"
+        description="Seconds before attempting to close circuit (half-open state)",
     )
 
 
@@ -164,22 +128,16 @@ class LoggingConfig(BaseModel):
     """
 
     level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = Field(
-        default="INFO",
-        description="Logging level"
+        default="INFO", description="Logging level"
     )
     format: Literal["json", "console"] = Field(
-        default="json",
-        description="Log output format (json for production, console for dev)"
+        default="json", description="Log output format (json for production, console for dev)"
     )
-    file: Optional[str] = Field(
-        default="logs/app.log",
-        description="Log file path (None for stdout only)"
+    file: str | None = Field(
+        default="logs/app.log", description="Log file path (None for stdout only)"
     )
     max_size_mb: int = Field(
-        default=100,
-        ge=1,
-        le=1000,
-        description="Maximum log file size in MB before rotation"
+        default=100, ge=1, le=1000, description="Maximum log file size in MB before rotation"
     )
 
 
@@ -195,20 +153,11 @@ class MonitoringConfig(BaseModel):
         path: Metrics endpoint path (default /metrics)
     """
 
-    enabled: bool = Field(
-        default=True,
-        description="Enable Prometheus metrics endpoint"
-    )
+    enabled: bool = Field(default=True, description="Enable Prometheus metrics endpoint")
     port: int = Field(
-        default=9090,
-        ge=1024,
-        le=65535,
-        description="Port for Prometheus metrics endpoint"
+        default=9090, ge=1024, le=65535, description="Port for Prometheus metrics endpoint"
     )
-    path: str = Field(
-        default="/metrics",
-        description="Path for Prometheus metrics endpoint"
-    )
+    path: str = Field(default="/metrics", description="Path for Prometheus metrics endpoint")
 
     @field_validator("path")
     @classmethod
@@ -243,31 +192,18 @@ class Config(BaseSettings):
     """
 
     model_config = SettingsConfigDict(
-        env_file=".env",
-        env_nested_delimiter="__",
-        case_sensitive=False,
-        extra="ignore"
+        env_file=".env", env_nested_delimiter="__", case_sensitive=False, extra="ignore"
     )
 
     environment: Literal["development", "staging", "production"] = Field(
-        default="development",
-        description="Deployment environment"
+        default="development", description="Deployment environment"
     )
-    debug: bool = Field(
-        default=False,
-        description="Enable debug mode with verbose logging"
-    )
+    debug: bool = Field(default=False, description="Enable debug mode with verbose logging")
     session_timeout_minutes: int = Field(
-        default=30,
-        ge=5,
-        le=480,
-        description="User session idle timeout in minutes"
+        default=30, ge=5, le=480, description="User session idle timeout in minutes"
     )
     max_dataset_rows: int = Field(
-        default=100000,
-        ge=1000,
-        le=1000000,
-        description="Maximum rows allowed in uploaded datasets"
+        default=100000, ge=1000, le=1000000, description="Maximum rows allowed in uploaded datasets"
     )
 
     # Subsystem configurations
@@ -297,7 +233,7 @@ class Config(BaseSettings):
         if not path.exists():
             raise FileNotFoundError(f"Configuration file not found: {path}")
 
-        with open(path, "r") as f:
+        with open(path) as f:
             yaml_data = yaml.safe_load(f)
 
         if yaml_data is None:
@@ -309,7 +245,7 @@ class Config(BaseSettings):
         # pydantic-settings to properly merge env vars and defaults
         return cls(**yaml_data)
 
-    def model_post_init(self, __context) -> None:
+    def model_post_init(self, __context: Any) -> None:
         """Post-initialization validation and setup."""
         # Set logging level based on debug flag
         if self.debug and self.logging.level == "INFO":
@@ -317,7 +253,7 @@ class Config(BaseSettings):
 
 
 # Singleton pattern for global configuration access
-_config: Optional[Config] = None
+_config: Config | None = None
 
 
 def get_config() -> Config:

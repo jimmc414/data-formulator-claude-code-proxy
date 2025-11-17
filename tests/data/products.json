@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Widget A",
+    "category": "Widgets",
+    "price": 49.99,
+    "stock": 150,
+    "supplier": "Acme Corp"
+  },
+  {
+    "id": 2,
+    "name": "Widget B",
+    "category": "Widgets",
+    "price": 39.99,
+    "stock": 200,
+    "supplier": "Globex Inc"
+  },
+  {
+    "id": 3,
+    "name": "Widget C",
+    "category": "Widgets",
+    "price": 59.99,
+    "stock": 100,
+    "supplier": "Acme Corp"
+  },
+  {
+    "id": 4,
+    "name": "Gadget X",
+    "category": "Gadgets",
+    "price": 79.99,
+    "stock": 75,
+    "supplier": "TechSupply Ltd"
+  },
+  {
+    "id": 5,
+    "name": "Gadget Y",
+    "category": "Gadgets",
+    "price": 89.99,
+    "stock": 50,
+    "supplier": "Globex Inc"
+  },
+  {
+    "id": 6,
+    "name": "Tool Z",
+    "category": "Tools",
+    "price": 129.99,
+    "stock": 30,
+    "supplier": "TechSupply Ltd"
+  },
+  {
+    "id": 7,
+    "name": "Accessory Alpha",
+    "category": "Accessories",
+    "price": 19.99,
+    "stock": 500,
+    "supplier": "Acme Corp"
+  },
+  {
+    "id": 8,
+    "name": "Accessory Beta",
+    "category": "Accessories",
+    "price": 24.99,
+    "stock": 350,
+    "supplier": "Globex Inc"
+  },
+  {
+    "id": 9,
+    "name": "Premium Widget",
+    "category": "Widgets",
+    "price": 99.99,
+    "stock": 25,
+    "supplier": "TechSupply Ltd"
+  },
+  {
+    "id": 10,
+    "name": "Budget Gadget",
+    "category": "Gadgets",
+    "price": 29.99,
+    "stock": 300,
+    "supplier": "Acme Corp"
+  }
+]

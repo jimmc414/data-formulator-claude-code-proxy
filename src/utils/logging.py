@@ -30,8 +30,9 @@ Example usage:
 import logging
 import logging.handlers
 import sys
+from datetime import UTC
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 import structlog
 from structlog.types import EventDict, Processor
@@ -39,9 +40,7 @@ from structlog.types import EventDict, Processor
 from src.utils.config import LoggingConfig
 
 
-def add_timestamp(
-    logger: logging.Logger, method_name: str, event_dict: EventDict
-) -> EventDict:
+def add_timestamp(logger: logging.Logger, method_name: str, event_dict: EventDict) -> EventDict:
     """Add ISO 8601 timestamp with timezone to log record.
 
     Args:
@@ -52,15 +51,13 @@ def add_timestamp(
     Returns:
         Updated event dictionary with timestamp
     """
-    from datetime import datetime, timezone
+    from datetime import datetime
 
-    event_dict["timestamp"] = datetime.now(timezone.utc).isoformat()
+    event_dict["timestamp"] = datetime.now(UTC).isoformat()
     return event_dict
 
 
-def add_log_level(
-    logger: logging.Logger, method_name: str, event_dict: EventDict
-) -> EventDict:
+def add_log_level(logger: logging.Logger, method_name: str, event_dict: EventDict) -> EventDict:
     """Add log level to event dictionary.
 
     Args:
@@ -96,9 +93,9 @@ def censor_sensitive_data(
     """
     sensitive_keywords = {"key", "password", "token", "secret", "auth", "credential"}
 
-    def censor_dict(d: Dict[str, Any]) -> Dict[str, Any]:
+    def censor_dict(d: dict[str, Any]) -> dict[str, Any]:
         """Recursively censor sensitive data in dictionary."""
-        result = {}
+        result: dict[str, Any] = {}
         for key, value in d.items():
             key_lower = key.lower()
             # Check if key contains sensitive keywords
@@ -110,21 +107,17 @@ def censor_sensitive_data(
                 result[key] = censor_dict(value)
             elif isinstance(value, list):
                 result[key] = [
-                    censor_dict(item) if isinstance(item, dict) else item
-                    for item in value
+                    censor_dict(item) if isinstance(item, dict) else item for item in value
                 ]
             else:
                 result[key] = value
         return result
 
     # Create a copy to avoid modifying original
-    censored = censor_dict(event_dict.copy())
-    return censored
+    return censor_dict(dict(event_dict))
 
 
-def format_exception(
-    logger: logging.Logger, method_name: str, event_dict: EventDict
-) -> EventDict:
+def format_exception(logger: logging.Logger, method_name: str, event_dict: EventDict) -> EventDict:
     """Format exception information for logging.
 
     Adds 'error_type', 'error_message', and 'stack_trace' fields
@@ -149,9 +142,7 @@ def format_exception(
 
             event_dict["error_type"] = exc_info[0].__name__
             event_dict["error_message"] = str(exc_info[1])
-            event_dict["stack_trace"] = "".join(
-                traceback.format_exception(*exc_info)
-            ).strip()
+            event_dict["stack_trace"] = "".join(traceback.format_exception(*exc_info)).strip()
 
     return event_dict
 
@@ -168,9 +159,7 @@ class RotatingFileHandler:
         backup_count: Number of backup files to keep (default 5)
     """
 
-    def __init__(
-        self, filename: str, max_bytes: int, backup_count: int = 5
-    ) -> None:
+    def __init__(self, filename: str, max_bytes: int, backup_count: int = 5) -> None:
         self.filename = Path(filename)
         self.max_bytes = max_bytes
         self.backup_count = backup_count
@@ -267,14 +256,10 @@ def setup_logging(config: LoggingConfig) -> None:
     # Choose renderer based on format
     if config.format == "json":
         # JSON format for production
-        processors = shared_processors + [
-            structlog.processors.JSONRenderer()
-        ]
+        processors = shared_processors + [structlog.processors.JSONRenderer()]
     else:
         # Console format for development
-        processors = shared_processors + [
-            structlog.dev.ConsoleRenderer(colors=True)
-        ]
+        processors = shared_processors + [structlog.dev.ConsoleRenderer(colors=True)]
 
     # Configure structlog
     structlog.configure(
@@ -305,7 +290,7 @@ def setup_logging(config: LoggingConfig) -> None:
 
         # Create a handler that writes to rotating file
         class StructlogFileHandler(logging.Handler):
-            def emit(self, record):
+            def emit(self, record: logging.LogRecord) -> None:
                 try:
                     msg = self.format(record)
                     file_handler.write(msg)
@@ -317,7 +302,7 @@ def setup_logging(config: LoggingConfig) -> None:
         root_logger.addHandler(file_log_handler)
 
 
-def get_logger(component: Optional[str] = None) -> structlog.BoundLogger:
+def get_logger(component: str | None = None) -> structlog.BoundLogger:
     """Get a logger instance with optional component binding.
 
     Args:
@@ -330,10 +315,10 @@ def get_logger(component: Optional[str] = None) -> structlog.BoundLogger:
         >>> log = get_logger("conversation_manager")
         >>> log.info("request_received", request_id="abc123")
     """
-    logger = structlog.get_logger()
+    logger: structlog.BoundLogger = structlog.get_logger()
 
     if component:
-        logger = logger.bind(component=component)
+        logger = logger.bind(component=component)  # type: ignore[assignment]
 
     return logger
 

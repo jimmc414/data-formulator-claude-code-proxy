@@ -209,7 +209,7 @@ Current todos at time of compaction:
 
 2. **Verify environment**:
    ```bash
-   cd /mnt/c/python/data_formulator  # Proxy project (underscore!)
+   cd /mnt/c/python/data-formulator-claude-code-proxy  # Proxy project
    conda activate llm                # Use Python 3.11 environment
    python --version                  # Should show 3.11.11
    git log -1                        # Should show commit a6cd10a

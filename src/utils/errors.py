@@ -36,7 +36,7 @@ Usage:
         ) from e
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class ProxyError(Exception):
@@ -59,7 +59,7 @@ class ProxyError(Exception):
         self,
         message: str,
         code: str = "PROXY-000",
-        suggestion: Optional[str] = None,
+        suggestion: str | None = None,
         **context: Any,
     ) -> None:
         super().__init__(message)
@@ -89,7 +89,7 @@ class ProxyError(Exception):
             f"context={self.context!r})"
         )
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert exception to dictionary for structured logging.
 
         Returns:
@@ -115,8 +115,6 @@ class CLIError(ProxyError):
     Raised when any error occurs related to Claude Code CLI operations.
     Specific CLI error types inherit from this class.
     """
-
-    pass
 
 
 class CLIProcessError(CLIError):
@@ -152,8 +150,8 @@ class CLIProcessError(CLIError):
     def __init__(
         self,
         message: str,
-        process_id: Optional[str] = None,
-        exit_code: Optional[int] = None,
+        process_id: str | None = None,
+        exit_code: int | None = None,
         **context: Any,
     ) -> None:
         super().__init__(
@@ -194,8 +192,8 @@ class CLITimeoutError(CLIError):
     def __init__(
         self,
         message: str,
-        timeout_seconds: Optional[float] = None,
-        elapsed_seconds: Optional[float] = None,
+        timeout_seconds: float | None = None,
+        elapsed_seconds: float | None = None,
         **context: Any,
     ) -> None:
         super().__init__(
@@ -229,9 +227,7 @@ class CLIAuthenticationError(CLIError):
         ... )
     """
 
-    def __init__(
-        self, message: str, auth_method: Optional[str] = None, **context: Any
-    ) -> None:
+    def __init__(self, message: str, auth_method: str | None = None, **context: Any) -> None:
         super().__init__(
             message=message,
             code="CLI-AUTH-001",
@@ -252,8 +248,6 @@ class DataFormulatorError(ProxyError):
     Raised when any error occurs related to Data Formulator operations.
     Specific DF error types inherit from this class.
     """
-
-    pass
 
 
 class DataFormulatorAPIError(DataFormulatorError):
@@ -288,9 +282,9 @@ class DataFormulatorAPIError(DataFormulatorError):
     def __init__(
         self,
         message: str,
-        endpoint: Optional[str] = None,
-        status_code: Optional[int] = None,
-        method: Optional[str] = None,
+        endpoint: str | None = None,
+        status_code: int | None = None,
+        method: str | None = None,
         **context: Any,
     ) -> None:
         # Provide different suggestions based on status code
@@ -344,8 +338,8 @@ class TransformationError(DataFormulatorError):
     def __init__(
         self,
         message: str,
-        dataset_id: Optional[str] = None,
-        instruction: Optional[str] = None,
+        dataset_id: str | None = None,
+        instruction: str | None = None,
         **context: Any,
     ) -> None:
         super().__init__(
@@ -369,8 +363,6 @@ class ConversationError(ProxyError):
     Raised when any error occurs related to conversation or session management.
     Specific conversation error types inherit from this class.
     """
-
-    pass
 
 
 class IntentParsingError(ConversationError):
@@ -402,8 +394,8 @@ class IntentParsingError(ConversationError):
     def __init__(
         self,
         message: str,
-        user_input: Optional[str] = None,
-        confidence: Optional[float] = None,
+        user_input: str | None = None,
+        confidence: float | None = None,
         **context: Any,
     ) -> None:
         super().__init__(
@@ -445,8 +437,8 @@ class ContextError(ConversationError):
     def __init__(
         self,
         message: str,
-        session_id: Optional[str] = None,
-        reason: Optional[str] = None,
+        session_id: str | None = None,
+        reason: str | None = None,
         **context: Any,
     ) -> None:
         super().__init__(
@@ -496,12 +488,14 @@ class ConfigurationError(ProxyError):
     def __init__(
         self,
         message: str,
-        config_key: Optional[str] = None,
+        config_key: str | None = None,
         invalid_value: Any = None,
-        valid_range: Optional[str] = None,
+        valid_range: str | None = None,
         **context: Any,
     ) -> None:
-        suggestion_parts = ["Check your configuration file (config/config.yaml) or environment variables."]
+        suggestion_parts = [
+            "Check your configuration file (config/config.yaml) or environment variables."
+        ]
         if config_key and valid_range:
             suggestion_parts.append(f"'{config_key}' must be: {valid_range}")
 
@@ -557,9 +551,9 @@ class CircuitBreakerOpen(ProxyError):
     def __init__(
         self,
         message: str,
-        failure_count: Optional[int] = None,
-        error_rate: Optional[float] = None,
-        reset_timeout: Optional[int] = None,
+        failure_count: int | None = None,
+        error_rate: float | None = None,
+        reset_timeout: int | None = None,
         **context: Any,
     ) -> None:
         super().__init__(
