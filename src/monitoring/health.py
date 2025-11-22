@@ -125,7 +125,7 @@ async def readiness_check(
     # Check CLI pool availability
     if cli_pool_manager is not None:
         try:
-            available = await cli_pool_manager.get_available_workers()
+            available = cli_pool_manager.get_available_workers()
             checks["cli_pool_available"] = len(available) > 0
             if len(available) == 0:
                 reasons.append("No CLI workers available")
@@ -151,7 +151,7 @@ async def readiness_check(
     # Check queue depth
     if cli_pool_manager is not None:
         try:
-            queue_depth = await cli_pool_manager.get_queue_depth()
+            queue_depth = cli_pool_manager.request_queue.qsize()
             checks["queue_depth_ok"] = queue_depth < max_queue_depth
             if queue_depth >= max_queue_depth:
                 reasons.append(f"Queue depth too high: {queue_depth}/{max_queue_depth}")
@@ -282,14 +282,15 @@ async def check_cli_pool_health(cli_pool_manager: Any) -> dict[str, Any]:
     Returns:
         Dictionary with worker counts and health status
     """
-    workers_total = await cli_pool_manager.get_worker_count()
-    workers_available = len(await cli_pool_manager.get_available_workers())
+    workers_total = len(cli_pool_manager.workers)
+    workers_available = len(cli_pool_manager.get_available_workers())
     workers_busy = workers_total - workers_available
 
     # Check individual worker health
     unhealthy_workers = 0
-    for worker in await cli_pool_manager.get_all_workers():
-        if not await worker.is_healthy():
+    for worker in cli_pool_manager.workers:
+        is_healthy = await worker.health_check()
+        if not is_healthy:
             unhealthy_workers += 1
 
     return {
@@ -403,8 +404,8 @@ async def check_queue_health(cli_pool_manager: Any) -> dict[str, Any]:
     Returns:
         Dictionary with queue statistics
     """
-    queue_depth = await cli_pool_manager.get_queue_depth()
-    max_queue_size = cli_pool_manager.max_queue_size
+    queue_depth = cli_pool_manager.request_queue.qsize()
+    max_queue_size = cli_pool_manager.config.max_queue_size
 
     return {
         "status": "ok" if queue_depth < max_queue_size * 0.8 else "degraded",

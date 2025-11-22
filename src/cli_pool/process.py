@@ -302,7 +302,7 @@ class CLIProcess:
             self.status = ProcessStatus.READY
             return response
 
-        except TimeoutError as e:
+        except asyncio.TimeoutError as e:
             self.total_failures += 1
             self.status = ProcessStatus.FAILED
             log.exception(
@@ -417,7 +417,7 @@ class CLIProcess:
                         process_id=str(self.process_id),
                         pid=self.process.pid,
                     )
-                except TimeoutError:
+                except asyncio.TimeoutError:
                     # Process didn't exit, force kill it
                     log.warning(
                         "cli_process_terminate_timeout",

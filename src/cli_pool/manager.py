@@ -280,11 +280,12 @@ class CLIPoolManager:
         )
 
         # Execute request with metrics tracking
-        success = False
         try:
+            response = await worker.execute(prompt)
+
+            # Record successful request
             with record_cli_request(success=True):
-                response = await worker.execute(prompt)
-                success = True
+                pass
 
             log.debug(
                 "cli_pool_request_completed",
@@ -303,9 +304,8 @@ class CLIPoolManager:
 
         except Exception as e:
             # Record failed request
-            if not success:
-                with record_cli_request(success=False):
-                    pass
+            with record_cli_request(success=False):
+                pass
 
             log.exception(
                 "cli_pool_request_failed",
@@ -411,8 +411,8 @@ class CLIPoolManager:
                 # Replace in pool
                 self.workers[worker_index] = new_worker
 
-                # Increment restart counter
-                cli_pool_worker_restarts_total.inc()
+                # Increment restart counter with reason label
+                cli_pool_worker_restarts_total.labels(reason="health_check_failure").inc()
 
                 log.info(
                     "cli_pool_worker_restarted",

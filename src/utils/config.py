@@ -233,7 +233,7 @@ class Config(BaseSettings):
         if not path.exists():
             raise FileNotFoundError(f"Configuration file not found: {path}")
 
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             yaml_data = yaml.safe_load(f)
 
         if yaml_data is None:
